@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Abyoware - Full Stack Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0e17;
+            color: #e0e0e0;
+            line-height: 1.7;
+            scroll-behavior: smooth;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+        header {
+            padding: 100px 20px 80px;
+            background: linear-gradient(135deg, #0f1629, #1a1f2e);
+            border-bottom: 5px solid #00ff88;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 50px;
+            text-align: center;
+        }
+        .profile-pic {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            border: 6px solid #00ff88;
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.7);
+            object-fit: cover;
+            transition: 0.4s;
+        }
+        .profile-pic:hover { transform: scale(1.05); }
+        .header-text h1 {
+            font-size: 4.8rem;
+            font-weight: 800;
+            color: #00ff88;
+            text-shadow: 0 0 25px rgba(0, 255, 136, 0.8);
+            margin-bottom: 10px;
+        }
+        .header-text h2 {
+            font-size: 2.4rem;
+            color: #00ff88;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(0,255,136,0.6);
+        }
+        .title { font-size: 2.2rem; color: #00ff88; margin: 15px 0; }
+        .bio { font-size: 1.4rem; max-width: 700px; margin: 25px auto; opacity: 0.9; }
+        .social-links {
+            margin: 30px 0;
+        }
+        .social-links a {
+            color: #00ff88;
+            font-size: 2rem;
+            margin: 0 15px;
+            transition: 0.3s;
+        }
+        .social-links a:hover { color: white; transform: translateY(-5px); }
+        .whatsapp-btn {
+            display: inline-block; margin-top: 20px; padding: 18px 50px;
+            background: #25d366; color: white; font-weight: bold; border-radius: 50px;
+            text-decoration: none; font-size: 1.5rem; box-shadow: 0 0 30px rgba(37, 211, 102, 0.8);
+            transition: all 0.3s;
+        }
+        .whatsapp-btn i { margin-right: 12px; }
+        .whatsapp-btn:hover { background: #1ebe57; transform: translateY(-6px); }
+
+        .whatsapp-float {
+            position: fixed; bottom: 30px; left: 30px; background: #25d366; color: white;
+            width: 70px; height: 70px; border-radius: 50%; font-size: 38px;
+            box-shadow: 0 0 30px rgba(37, 211, 102, 0.9); z-index: 1000;
+            display: flex; align-items: center; justify-content: center;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+
+        .about, .skills { padding: 100px 20px; text-align: center; }
+        .about { background: #121826; }
+        .skills { background: #121826; }
+        .section-title { font-size: 3rem; margin-bottom: 60px; color: #00ff88; }
+
+        /* الـ About Me */
+        .about-text p {
+            font-size: 1.6rem;
+            margin: 30px auto;
+            max-width: 900px;
+            opacity: 0.95;
+            line-height: 2;
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        .skill-card {
+            background: #1e2538; padding: 40px 20px; border-radius: 20px;
+            border: 2px solid #00ff88; transition: 0.4s;
+        }
+        .skill-card:hover { transform: translateY(-20px); box-shadow: 0 20px 40px rgba(0, 255, 136, 0.4); }
+        .skill-card i { font-size: 4rem; color: #00ff88; margin-bottom: 20px; }
+
+        footer { text-align: center; padding: 70px 20px; background: #070c14; color: #666; font-size: 1.1rem; }
+        footer a { color: #25d366; text-decoration: none; font-weight: bold; }
+
+        @media (max-width: 768px) {
+            .profile-pic { width: 250px; height: 250px; }
+            .header-text h1 { font-size: 3.5rem; }
+            .header-text h2 { font-size: 2rem; }
+            header { padding: 80px 20px 60px; gap: 30px; }
+            .section-title { font-size: 2.5rem; }
+            .about-text p { font-size: 1.4rem; margin: 25px auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/201274558638" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <header>
+        <img src="image.png" alt="Youssef Ayman" class="profile-pic">
+        <div class="header-text">
+            <h2>Youssef Ayman</h2>
+            <h1>Abyoware</h1>
+            <p class="title">Full Stack Developer</p>
+            <p class="bio">
+                Turning ideas into powerful, clean & fast code.<br>
+                Web • Mobile • Backend • Everything in between.
+            </p>
+            <div class="social-links">
+                <a href="https://github.com/yourusername" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/yourusername" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.facebook.com/share/1Zav9JsWVY/" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/youssef_ayman_official_7" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+            <a href="https://wa.me/201274558638" class="whatsapp-btn" target="_blank">
+                <i class="fab fa-whatsapp"></i> WhatsApp Me
+            </a>
+        </div>
+    </header>
+
+    <section class="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-text">
+                <p>أهلاً! أنا يوسف أيمن – Abyoware.</p>
+                
+                <p>Full Stack Developer من مصر، بحب أبرمج بسرعة ونظافة. أحول أي فكرة لموقع أو أپ شغال زي الفل: Frontend، Backend، Mobile، Deployment... كله.</p>
+                
+                <p>بشتغل بـ React, Next.js, Node.js, Django, Flutter, وأكتر.</p>
+                
+                <p>اللي بيميزني: تسليم سريع، كود نظيف، عميل مبسوط 100%.</p>
+                
+                <p>عندك فكرة؟ كلمني وهنخلّصها سوا بأحسن شكل!</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills">
+        <div class="container">
+            <h2 class="section-title">Skills & Technologies</h2>
+            <div class="skill-grid">
+                <div class="skill-card"><i class="fas fa-code"></i><h3>HTML / CSS / JS</h3></div>
+                <div class="skill-card"><i class="fab fa-react"></i><h3>React / Next.js</h3></div>
+                <div class="skill-card"><i class="fab fa-node-js"></i><h3>Node.js / Express</h3></div>
+                <div class="skill-card"><i class="fas fa-mobile-alt"></i><h3>Flutter / React Native</h3></div>
+                <div class="skill-card"><i class="fas fa-database"></i><h3>MongoDB / PostgreSQL</h3></div>
+                <div class="skill-card"><i class="fab fa-python"></i><h3>Python / Django</h3></div>
+                <div class="skill-card"><i class="fab fa-git-alt"></i><h3>Git & GitHub</h3></div>
+                <div class="skill-card"><i class="fas fa-server"></i><h3>Deployment & Linux</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Abyoware • All Rights Reserved</p>
+        <p>Contact me on WhatsApp: <a href="https://wa.me/201274558638" target="_blank">+20 127 455 8638</a></p>
+    </footer>
+
+</body>
+</html>
